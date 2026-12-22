@@ -688,7 +688,7 @@ function curKey(){ return BRAND==='전체' ? '전사' : BRAND; }
 /* ── 자가점검 PPT 추출 ──
    양식은 selfcheck-deck.js 한 곳에만 있다(여기에는 숫자·문구를 적지 않는다).
    라이브러리(pptxgen.bundle.js)는 버튼을 처음 누를 때만 불러온다. 양식을 고치면 PPT_VER를 올려 캐시를 끊는다. */
-var PPT_VER='261222d', _pptLib=null, PPT_OPEN=false, PPT_SEL={};
+var PPT_VER='261222e', _pptLib=null, PPT_OPEN=false, PPT_SEL={};
 function pptList(){ return ORD.filter(function(b){ return PPT_SEL[b] && D.brands[b]; }); }
 function pptGoText(){ var n=pptList().length; return n ? n+'개 브랜드 받기 ('+(n*5)+'장)' : '브랜드를 선택하세요'; }
 function pptPopHtml(){
