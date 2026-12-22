@@ -113,7 +113,8 @@
    "q1": {
     "n": 13,
     "nAll": 17,
-    "nNoTarget": 4,
+    "nNoTarget": 2,
+    "nHold": 2,
     "nEarly": 1,
     "sr": 94.8,
     "orr": 76.3,
@@ -160,6 +161,7 @@
     "n": 1,
     "nAll": 1,
     "nNoTarget": 0,
+    "nHold": 0,
     "nEarly": 0,
     "sr": 118.3,
     "orr": 242.7,
@@ -205,7 +207,8 @@
    "q1": {
     "n": 7,
     "nAll": 8,
-    "nNoTarget": 1,
+    "nNoTarget": 0,
+    "nHold": 1,
     "nEarly": 2,
     "sr": 110.8,
     "orr": 115.0,
@@ -252,6 +255,7 @@
     "n": 3,
     "nAll": 3,
     "nNoTarget": 0,
+    "nHold": 0,
     "nEarly": 0,
     "sr": 59.7,
     "orr": 47.3,
@@ -297,7 +301,8 @@
    "q1": {
     "n": 3,
     "nAll": 4,
-    "nNoTarget": 1,
+    "nNoTarget": 0,
+    "nHold": 1,
     "nEarly": 1,
     "sr": 74.2,
     "orr": 40.2,
@@ -344,6 +349,7 @@
     "n": 3,
     "nAll": 3,
     "nNoTarget": 0,
+    "nHold": 0,
     "nEarly": 0,
     "sr": 87.8,
     "orr": -30.5,
@@ -390,6 +396,7 @@
     "n": 2,
     "nAll": 3,
     "nNoTarget": 1,
+    "nHold": 0,
     "nEarly": 0,
     "sr": 63.7,
     "orr": 10.7,
@@ -436,6 +443,7 @@
     "n": 1,
     "nAll": 1,
     "nNoTarget": 0,
+    "nHold": 0,
     "nEarly": 0,
     "sr": 60.4,
     "orr": -74.9,
@@ -481,7 +489,8 @@
    "q1": {
     "n": 33,
     "nAll": 40,
-    "nNoTarget": 7,
+    "nNoTarget": 3,
+    "nHold": 4,
     "nEarly": 4,
     "sr": 90.3,
     "orr": 65.4,
@@ -546,6 +555,7 @@
    "done": false,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -569,6 +579,7 @@
    "done": true,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -592,6 +603,7 @@
    "done": false,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": true
   },
   {
@@ -615,6 +627,7 @@
    "done": true,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -638,6 +651,7 @@
    "done": false,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -661,6 +675,7 @@
    "done": true,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -684,6 +699,7 @@
    "done": false,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -707,6 +723,7 @@
    "done": false,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -730,6 +747,7 @@
    "done": false,
    "fullM": 11,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -753,6 +771,7 @@
    "done": false,
    "fullM": 10,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -776,6 +795,7 @@
    "done": false,
    "fullM": 10,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -799,6 +819,7 @@
    "done": false,
    "fullM": 10,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -822,6 +843,7 @@
    "done": false,
    "fullM": 10,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -845,6 +867,7 @@
    "done": true,
    "fullM": 10,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -868,6 +891,7 @@
    "done": false,
    "fullM": 9,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -891,6 +915,7 @@
    "done": true,
    "fullM": 8,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -914,6 +939,7 @@
    "done": false,
    "fullM": 8,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -937,6 +963,7 @@
    "done": false,
    "fullM": 8,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -960,6 +987,7 @@
    "done": false,
    "fullM": 7,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -983,6 +1011,7 @@
    "done": false,
    "fullM": 7,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1006,6 +1035,7 @@
    "done": false,
    "fullM": 6,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1029,6 +1059,7 @@
    "done": false,
    "fullM": 6,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1052,6 +1083,7 @@
    "done": false,
    "fullM": 6,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1075,6 +1107,7 @@
    "done": false,
    "fullM": 5,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1098,6 +1131,7 @@
    "done": false,
    "fullM": 5,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1121,6 +1155,7 @@
    "done": false,
    "fullM": 5,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1144,6 +1179,7 @@
    "done": false,
    "fullM": 4,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1167,6 +1203,7 @@
    "done": false,
    "fullM": 4,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1190,6 +1227,7 @@
    "done": false,
    "fullM": 4,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1213,6 +1251,7 @@
    "done": true,
    "fullM": 4,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1236,6 +1275,7 @@
    "done": false,
    "fullM": 3,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1259,6 +1299,7 @@
    "done": false,
    "fullM": 3,
    "early": false,
+   "hold": false,
    "closed": false
   },
   {
@@ -1282,6 +1323,7 @@
    "done": false,
    "fullM": 2,
    "early": true,
+   "hold": false,
    "closed": false
   },
   {
@@ -1305,6 +1347,7 @@
    "done": false,
    "fullM": 2,
    "early": true,
+   "hold": false,
    "closed": false
   },
   {
@@ -1328,6 +1371,7 @@
    "done": false,
    "fullM": 2,
    "early": true,
+   "hold": false,
    "closed": false
   },
   {
@@ -1351,6 +1395,7 @@
    "done": false,
    "fullM": 2,
    "early": true,
+   "hold": false,
    "closed": false
   },
   {
@@ -1359,21 +1404,22 @@
    "ym": 202610,
    "b": "피자몰",
    "mo": 1.8,
-   "st": null,
+   "st": 0.8,
    "sa": 0.82,
    "sr": null,
-   "ot": null,
+   "ot": 0.08,
    "oa": 0.048,
    "orr": null,
-   "ct": null,
+   "ct": 1.1,
    "ca": 1.77,
    "cr": null,
-   "pt": null,
+   "pt": 12,
    "pa": 36.6,
    "pr": 34.8,
    "done": false,
    "fullM": 1,
    "early": true,
+   "hold": true,
    "closed": false
   },
   {
@@ -1382,21 +1428,22 @@
    "ym": 202610,
    "b": "애슐리",
    "mo": 1.0,
-   "st": null,
+   "st": 5,
    "sa": 5.37,
    "sr": null,
-   "ot": null,
+   "ot": 0.9,
    "oa": 0.933,
    "orr": null,
-   "ct": null,
+   "ct": 7.9,
    "ca": 8.67,
    "cr": null,
-   "pt": null,
+   "pt": 9,
    "pa": 9.3,
    "pr": 8.3,
    "done": false,
    "fullM": 1,
    "early": true,
+   "hold": true,
    "closed": false
   },
   {
@@ -1405,21 +1452,22 @@
    "ym": 202611,
    "b": "로운",
    "mo": 0.2,
-   "st": null,
+   "st": 3,
    "sa": null,
    "sr": null,
-   "ot": null,
+   "ot": 0.45,
    "oa": null,
    "orr": null,
-   "ct": null,
+   "ct": 5.2,
    "ca": null,
    "cr": null,
-   "pt": null,
+   "pt": 10,
    "pa": null,
    "pr": null,
    "done": false,
    "fullM": 0,
    "early": true,
+   "hold": true,
    "closed": false
   },
   {
@@ -1428,21 +1476,22 @@
    "ym": 202611,
    "b": "애슐리",
    "mo": 0.2,
-   "st": null,
+   "st": 9.5,
    "sa": null,
    "sr": null,
-   "ot": null,
+   "ot": 1.9,
    "oa": null,
    "orr": null,
-   "ct": null,
+   "ct": 11,
    "ca": null,
    "cr": null,
-   "pt": null,
+   "pt": 6,
    "pa": null,
    "pr": null,
    "done": false,
    "fullM": 0,
    "early": true,
+   "hold": true,
    "closed": false
   }
  ],
