@@ -36,6 +36,18 @@
   .chip{ cursor:pointer; border:1px solid var(--line2); background:#fff; color:var(--sub);
     font-size:12px; font-weight:600; padding:5px 13px; border-radius:0; }
   .chip.active{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .pptwrap{ margin-left:auto; position:relative; }
+  .pptpop{ position:absolute; right:0; top:calc(100% + 6px); z-index:30; width:232px; background:#fff;
+    border:1px solid var(--line2); padding:12px 14px; font-size:12px; color:var(--ink); }
+  .pptpop .ttl{ font-weight:600; color:var(--navy); margin-bottom:6px; }
+  .pptpop label{ display:flex; align-items:center; gap:7px; padding:3px 0; cursor:pointer; }
+  .pptpop .acts{ margin:6px 0 10px; color:var(--sub); }
+  .pptpop .acts a{ color:var(--accent); text-decoration:none; }
+  .pptpop .pptbtn{ width:100%; }
+  .pptbtn{ cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:#fff;
+    font:inherit; font-size:12px; font-weight:600; padding:5px 14px; border-radius:0; }
+  .pptbtn:hover{ background:#0058b0; border-color:#0058b0; }
+  .pptbtn:disabled{ cursor:default; background:#fff; color:var(--sub); border-color:var(--line2); }
   .filters{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:10px 0 0; font-size:12px; color:var(--sub); }
   .filters label{ display:flex; align-items:center; gap:5px; }
   .filters select{ border:1px solid var(--line2); background:#fff; color:var(--ink);
@@ -346,10 +358,12 @@
       <div class="scroll"><table><thead>
         <tr><th rowspan="2">브랜드</th>
             <th class="grp" colspan="5">동일매장 비교 <span class="mnote">(매장별 아미스 · 26년 1~11월 vs 25년 1~11월)</span></th>
+            <th class="grp gb" colspan="2">점당 월매출 <span class="mnote">(직영점 · 1~11월 평균)</span></th>
             <th class="grp gb" colspan="4">브랜드 손익 <span class="mnote">(AMIS 종합판 · 26년 1~11월 누적)</span></th></tr>
         <tr><th>대상<br>매장수</th><th>제외<br>(신규·폐점)</th>
             <th class="gb">25년 1~11월<br>실매출</th><th>26년 1~11월<br>실매출</th>
             <th class="gb">동일매장<br>성장률 · 등급</th>
+            <th class="gb">26년<br><span class="mnote">(25년)</span></th><th>전년<br>동기비</th>
             <th class="gb">매출</th><th class="gb">영업이익</th>
             <th class="gb">영업이익률</th><th>전년<br>동기비</th></tr>
       </thead><tbody id="q2Sum"></tbody></table></div>
@@ -366,6 +380,7 @@
         ※ <b>매출</b> — 실매출(부가세 제외) · <b>1~11월 누적 비교</b>. Q1·Q3와 기간을 맞췄습니다 — 단월 비교는 리뉴얼 공사·휴점이 걸린 달 하나가 브랜드 지표를 통째로 흔듭니다<br>
         ※ <b>동일매장성장률</b> — 26년 누적 매출 ÷ 25년 누적 매출 − 1<br>
         ※ <b>등급</b> — 우수 +3% 이상 · 양호 0~3% · 보통 −3~0% · 미흡 −7~−3% · 부진 −7% 미만<br>
+        ※ <b>점당 월매출</b> — 직영점 실매출 합 ÷ 직영점 영업 점·월 수(매출이 있는 매장×월) · 26년 1~11월과 25년 1~11월을 같은 식으로 계산 · 원천은 매장별 아미스 [26]·[25]. 대리점은 매장별이 아니라 합산 1줄이라 뺍니다. 신규·폐점 매장도 영업한 달은 포함하므로 <b>매장 구성이 바뀌면 값이 움직입니다</b>(소형 매장 출점이 늘면 내려감) — 판정 점수에는 쓰지 않는 참고 지표입니다<br>
         ※ <b>브랜드 손익</b> — 매출·영업이익·영업이익률은 <b>이랜드이츠 AMIS 종합판 2611</b> [Data]의 브랜드 손익을 그대로 씁니다. 기간은 Q1·Q3와 맞춰 <b>26년 1~11월 누적</b>입니다. Q2는 브랜드를 통째로 보는 지표라 매장을 합산하지 않으며, 매장 단위로 내려가 보는 Q3와 대상이 다른 것은 그 때문입니다<br>
         ※ <b>전년 동기비</b> — 각 월 '전년' 열의 합(= 25년 1~11월 실적)과 비교 · 단위는 %p<br>
         ※ <b>브랜드 구분</b> — 피자몰은 PM·PT·OM 통합 · 델리는 델리바이애슐리 · 기타는 더카페·반궁·테루·스테이크어스·아시아문·후원·다구오·루고·페르케노·뺑드프랑스 합계 · 전사는 이랜드이츠 법인 전체(CK·유지보수 등 비매장 포함)<br>
@@ -659,12 +674,78 @@ function renderLegend(){
 function renderChips(){
   var h='<span class="chip'+(BRAND==='전체'?' active':'')+'" data-b="전체">전체</span>';
   ORD.forEach(function(b){ h+='<span class="chip'+(BRAND===b?' active':'')+'" data-b="'+b+'">'+b+'</span>'; });
+  h+='<span class="pptwrap" id="pptWrap"><button type="button" class="pptbtn" id="pptBtn" title="그룹 투자심의위원회 제출용 \'CAPEX 사용전 자가점검\' 장표를 대시보드 숫자로 만듭니다 — 받을 브랜드를 고릅니다(브랜드당 요약 1장 + 상세 4장)">'
+    +'자가점검 PPT 받기 ▾</button>'+(PPT_OPEN?pptPopHtml():'')+'</span>';
   var el=document.getElementById('chipbar'); el.innerHTML=h;
+  document.getElementById('pptBtn').onclick=togglePpt;
+  if(PPT_OPEN) bindPptPop();
   Array.prototype.forEach.call(el.querySelectorAll('.chip'),function(c){
-    c.onclick=function(){ BRAND=c.getAttribute('data-b'); renderChips(); renderAll(); };
+    c.onclick=function(){ PPT_OPEN=false; BRAND=c.getAttribute('data-b'); renderChips(); renderAll(); };
   });
 }
 function curKey(){ return BRAND==='전체' ? '전사' : BRAND; }
+
+/* ── 자가점검 PPT 추출 ──
+   양식은 selfcheck-deck.js 한 곳에만 있다(여기에는 숫자·문구를 적지 않는다).
+   라이브러리(pptxgen.bundle.js)는 버튼을 처음 누를 때만 불러온다. 양식을 고치면 PPT_VER를 올려 캐시를 끊는다. */
+var PPT_VER='261222d', _pptLib=null, PPT_OPEN=false, PPT_SEL={};
+function pptList(){ return ORD.filter(function(b){ return PPT_SEL[b] && D.brands[b]; }); }
+function pptGoText(){ var n=pptList().length; return n ? n+'개 브랜드 받기 ('+(n*5)+'장)' : '브랜드를 선택하세요'; }
+function pptPopHtml(){
+  var h='<div class="pptpop" id="pptPop"><div class="ttl">받을 브랜드 선택 <span class="mnote">(브랜드당 5장)</span></div>';
+  ORD.forEach(function(b){ h+='<label><input type="checkbox" data-b="'+b+'"'+(PPT_SEL[b]?' checked':'')+'>'+b+'</label>'; });
+  h+='<div class="acts"><a href="#" id="pptAll">전체 선택</a> · <a href="#" id="pptNone">선택 해제</a></div>'
+    +'<button type="button" class="pptbtn" id="pptGo"'+(pptList().length?'':' disabled')+'>'+pptGoText()+'</button></div>';
+  return h;
+}
+function pptSync(){
+  var go=document.getElementById('pptGo'); if(!go) return;
+  go.disabled=!pptList().length; go.textContent=pptGoText();
+}
+function bindPptPop(){
+  var pop=document.getElementById('pptPop');
+  var boxes=pop.querySelectorAll('input[type=checkbox]');
+  Array.prototype.forEach.call(boxes,function(x){
+    x.onchange=function(){ PPT_SEL[x.getAttribute('data-b')]=x.checked; pptSync(); };
+  });
+  function setAll(v){ Array.prototype.forEach.call(boxes,function(x){ x.checked=v; PPT_SEL[x.getAttribute('data-b')]=v; }); pptSync(); }
+  document.getElementById('pptAll').onclick=function(e){ e.preventDefault(); setAll(true); };
+  document.getElementById('pptNone').onclick=function(e){ e.preventDefault(); setAll(false); };
+  document.getElementById('pptGo').onclick=exportPpt;
+}
+/* 열 때: 브랜드 칩이 골라져 있으면 그 브랜드만 미리 체크, '전체'면 직전 선택을 그대로 둔다 */
+function togglePpt(){
+  if(!D) return;
+  PPT_OPEN=!PPT_OPEN;
+  if(PPT_OPEN && BRAND!=='전체'){ PPT_SEL={}; PPT_SEL[BRAND]=true; }
+  renderChips();
+}
+document.addEventListener('click',function(e){
+  if(!PPT_OPEN) return;
+  var w=document.getElementById('pptWrap');
+  if(w && !w.contains(e.target) && document.body.contains(e.target)){ PPT_OPEN=false; renderChips(); }
+});
+function loadScript(src){
+  return new Promise(function(ok,no){
+    var s=document.createElement('script'); s.src=src; s.onload=ok;
+    s.onerror=function(){ no(new Error(src+' 불러오기 실패')); };
+    document.head.appendChild(s);
+  });
+}
+function exportPpt(){
+  var list=pptList();
+  if(!D || !list.length) return;
+  var go=document.getElementById('pptGo');
+  go.disabled=true; go.textContent='PPT 만드는 중…';
+  _pptLib = _pptLib || loadScript('pptxgen.bundle.js?v='+PPT_VER).then(function(){ return loadScript('selfcheck-deck.js?v='+PPT_VER); });
+  _pptLib.then(function(){
+    var nm = list.length<=3 ? list.join('·') : list[0]+'외'+(list.length-1)+'개';
+    return SelfCheckDeck.build(PptxGenJS, D, list).writeFile({ fileName: SelfCheckDeck.fileName(D, nm) });
+  }).then(function(){ PPT_OPEN=false; }, function(e){
+    _pptLib=null;
+    alert('PPT를 만들지 못했습니다.\n'+((e&&e.message)||e));
+  }).then(function(){ renderChips(); });
+}
 
 /* ══════════ 종합판정 ══════════ */
 function renderVerdict(){
@@ -702,6 +783,7 @@ function renderVerdict(){
     ['Q2','브랜드 질적 KPI는 성장 중인가?',gs.q2,[
       ['동일매장성장률 <span class="mnote">(26년 1~11월 vs 25년 1~11월)</span>', sgn(b.q2.sssg,1,'%')],
       ['대상 매장수 <span class="mnote">(제외 '+b.q2.ex+')</span>', b.q2.n+'개점'],
+      ['점당 월매출 <span class="mnote">(직영점 · 전년 동기비 '+(b.q2.psG==null?'–':sgn(b.q2.psG,1,'%'))+')</span>', b.q2.ps==null?'–':fx(b.q2.ps/100,2)+'억'],
       ['영업이익률 <span class="mnote">(AMIS 종합판)</span>', pc(b.q2.mgn)],
       ['영업이익률 전년 동기비 <span class="mnote">(vs 25년 1~11월)</span>', sgn(b.q2.mgnGap,1,'%p')]
     ],'q2'],
@@ -846,6 +928,8 @@ function renderQ2(){
       '<td class="gb">'+fx(q.pre)+'</td><td>'+fx(q.cur)+'</td>'+
       '<td class="gb '+tintG(v)+'"><b class="'+(q.sssg>=0?'dn':'up')+'">'+sgn(q.sssg,1,'%')+'</b> '
         +gBadge(v)+'</td>'+
+      '<td class="gb"><b>'+(q.ps==null?'–':fx(q.ps/100,2))+'</b><span class="mnote"> ('+(q.psPre==null?'–':fx(q.psPre/100,2))+')</span></td>'+
+      '<td class="'+(q.psG==null?'':(q.psG>=0?'dn':'up'))+'">'+(q.psG==null?'–':sgn(q.psG,1,'%'))+'</td>'+
       '<td class="gb">'+fx(q.bSale)+'<span class="mnote"> ('+fx(q.bSalePre)+')</span></td>'+
       '<td class="gb '+(q.bOp<0?'up':'')+'">'+fx(q.bOp)+'<span class="mnote"> ('+fx(q.bOpPre)+')</span></td>'+
       '<td class="gb"><b>'+pc(q.mgn)+'</b><span class="mnote"> ('+pc(q.mgnPre)+')</span></td>'+
@@ -868,7 +952,9 @@ function renderQ2(){
   var v=band(q.sssg,D.grades.sssg);
   document.getElementById('q2Insight').innerHTML =
     '<b>'+nm+' · '+gTxt(v)+'</b>. 양쪽 기간 모두 매출이 있는 '+q.n+'개점의 동일매장성장률(1~11월 누적)은 <b>'+sgn(q.sssg,1,'%')+'</b>'+
-    '('+fx(q.pre)+'억 → '+fx(q.cur)+'억)입니다. 브랜드 손익(AMIS 종합판 26년 1~11월 누적)은 매출 '+fx(q.bSale)+'억 · 영업이익 '+fx(q.bOp)+'억으로 '+
+    '('+fx(q.pre)+'억 → '+fx(q.cur)+'억)입니다. '+
+    (q.ps==null?'':'직영점 점당 월매출은 <b>'+fx(q.ps/100,2)+'억</b>(전년 동기 '+fx(q.psPre/100,2)+'억, '+sgn(q.psG,1,'%')+')입니다. ')+
+    '브랜드 손익(AMIS 종합판 26년 1~11월 누적)은 매출 '+fx(q.bSale)+'억 · 영업이익 '+fx(q.bOp)+'억으로 '+
     '영업이익률 '+pc(q.mgn)+', 전년 동기 대비 <b>'+sgn(q.mgnGap,1,'%p')+'</b>입니다. '+
     (q.sssg<0 ? '기존점이 역성장 중이라면 외형 성장은 <b>신규 출점이 만든 것</b>이며, 출점을 멈추면 성장도 멈춥니다.' :
                 '기존점이 자력으로 성장하고 있어 신규 출점 없이도 외형이 유지됩니다.');
