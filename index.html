@@ -55,6 +55,12 @@
   .flow .fop{ flex:0 0 auto; align-self:center; font-weight:700; color:var(--sub); font-size:14px; }
   .gb{ border-left:1.5px solid var(--line2); }
   .mnote{ color:var(--sub); font-size:12px; }
+  .pages{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  a.pcard{ display:block; background:var(--parchment); border-radius:0; padding:13px 15px; text-decoration:none; color:var(--ink); border:1px solid transparent; }
+  a.pcard:hover{ border-color:var(--accent); background:var(--accent-bg); }
+  .pcard .pt{ font-size:13px; font-weight:600; color:var(--accent); margin-bottom:6px; }
+  .pcard .pv{ font-size:20px; font-weight:600; letter-spacing:-.5px; font-variant-numeric:tabular-nums; }
+  .pcard .pd{ font-size:11.5px; color:var(--sub); margin-top:4px; line-height:1.5; }
   details.notes{ margin-top:10px; }
   details.notes > summary{ list-style:none; cursor:pointer; display:inline-block;
     font-size:11.5px; color:var(--sub); border:1px solid var(--line); border-radius:9999px;
@@ -157,6 +163,24 @@ button,select,input,textarea,.tab,.chip,.btn,[class*="tab"],[class*="chip"]{bord
       ** <b>당해 인정분</b> = 흑자 브랜드는 창출현금의 <b>50%만 인정</b>(절반 유보), 적자 브랜드는 <b>전액 차감</b> · 사용가능 잔고 = 기초 + 당해 인정분 − 성장엔진 부여 − 배당<br>
       ※ 영업이익의 세부(매출·원가·판관비)는 AMIS 손익 기준.</div></details>
     <div class="insight"><span class="ttl">💡 결론</span><b>이익 ≠ 현금</b>입니다. 법인은 474.8억을 벌었지만 CAPEX 254.2억·이자 39.1억·세금 122.9억이 실제로 나가 <b>남은 현금은 233.8억</b> — 흑자분은 절반만 인정하고 적자 부문은 전액 차감해 <b>당해 인정분은 72.7억</b>입니다. 애슐리는 감가상각 133.5억을 되돌려 받아 CAPEX 183.0억을 쓰고도 255.2억을 남긴 반면, <b>자연별곡은 적자(-5.3)에 CAPEX 11.8억까지 나가 현금 -15.5억</b> — 시드머니 X의 이유가 이 표에 있습니다.</div>
+  </div>
+
+  <div class="panel">
+    <h2>③ 다른 페이지 한눈에 — 사용자본 · CAPEX</h2>
+    <p class="sub">26년 11월 기준 · 카드를 누르면 해당 페이지로 이동합니다</p>
+    <div class="pages">
+      <a class="pcard" href="rotc.html">
+        <div class="pt">사용자본 · ROTC — 자본이 일하는가</div>
+        <div class="pv">47% → 52%</div>
+        <div class="pd">11월 누적 ROTC 47.2%(전년동기 41.0%) · 단순 연환산 51.5%<br>▲ 피자몰 116% · 리미니 88% · 애슐리 81% / ▼ 로운 20%(11월 이익 정체)<br>사용자본 1,005.0억(26.11 재무제표) — 게이트(1,000억) <b>5.0억 초과</b> · 11월 차입금 130억 상환으로 10월보다 91.5억 감소</div>
+      </a>
+      <a class="pcard" href="capex.html">
+        <div class="pt">CAPEX — 계획대로 나가는가</div>
+        <div class="pv">254.3 / 262.2억</div>
+        <div class="pd">소진율 97% · 잔여 한도 8.0억(신규 −1.2 · 리뉴얼 1.4 · 유지보수 7.8)<br>승인·미오픈 2건 연환산 +35.0억 — 목표 하단(100억)에 65.0억 미달</div>
+      </a>
+    </div>
+    <div class="insight"><span class="ttl">💡 결론</span>세 페이지의 한 줄 종합: <b>"이익은 전년비 +23%로 늘었고 실탄도 273.8억, <u>사용자본은 차입금 상환으로 1,005.0억까지 내려와 게이트 초과가 5.0억으로 줄었습니다</u> — 다만 CAPEX 한도는 97%를 써 신규 한도를 이미 1.2억 넘겼습니다."</b></div>
   </div>
 
   <div class="src">
