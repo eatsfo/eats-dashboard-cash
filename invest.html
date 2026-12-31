@@ -456,6 +456,7 @@ var ORD = ['애슐리','리미니','피자몰','델리','로운','자연별곡',
 
 /* ── 표기 유틸 ── */
 function fx(v,d){ return (v===null||v===undefined||isNaN(v)) ? '–' : Number(v).toLocaleString('ko-KR',{minimumFractionDigits:(d===undefined?1:d),maximumFractionDigits:(d===undefined?1:d)}); }
+function f0(v){ return (v===null||v===undefined||isNaN(v)) ? '–' : fx(Math.round(v)||0,0); }  // 억 단위 정수(-0 방지)
 function pc(v,d){ return (v===null||v===undefined||isNaN(v)) ? '–' : fx(v,(d===undefined?1:d))+'%'; }
 function fb(v){ return (v && Math.abs(v)<0.05) ? fx(v,2) : fx(v); }  // 잔고 전용 — 0.0으로 반올림되면 둘째 자리까지
 function sgn(v,d,unit){ if(v===null||v===undefined||isNaN(v)) return '–'; var s=(v>0?'+':''); return s+fx(v,(d===undefined?1:d))+(unit||''); }
@@ -879,13 +880,13 @@ function renderQ2(){
     var nm = bk==='전사' ? '전사 (법인)' : bk;
     h+='<tr'+(bk==='전사'?' class="gtot"':'')+'>'+
       '<td>'+nm+'</td><td>'+q.n+'</td><td class="mnote">'+q.ex+'</td>'+
-      '<td class="gb">'+fx(q.pre)+'</td><td>'+fx(q.cur)+'</td>'+
+      '<td class="gb">'+f0(q.pre)+'</td><td>'+f0(q.cur)+'</td>'+
       '<td class="gb '+tintG(v)+'"><b class="'+(q.sssg>=0?'dn':'up')+'">'+sgn(q.sssg,1,'%')+'</b> '
         +gBadge(v)+'</td>'+
-      '<td class="gb"><b>'+(q.ps==null?'–':fx(q.ps/100,2))+'</b><span class="mnote"> ('+(q.psPre==null?'–':fx(q.psPre/100,2))+')</span></td>'+
+      '<td class="gb"><b>'+(q.ps==null?'–':fx(q.ps/100,1))+'</b><span class="mnote"> ('+(q.psPre==null?'–':fx(q.psPre/100,1))+')</span></td>'+
       '<td class="'+(q.psG==null?'':(q.psG>=0?'dn':'up'))+'">'+(q.psG==null?'–':sgn(q.psG,1,'%'))+'</td>'+
-      '<td class="gb">'+fx(q.bSale)+'<span class="mnote"> ('+fx(q.bSalePre)+')</span></td>'+
-      '<td class="gb '+(q.bOp<0?'up':'')+'">'+fx(q.bOp)+'<span class="mnote"> ('+fx(q.bOpPre)+')</span></td>'+
+      '<td class="gb">'+f0(q.bSale)+'<span class="mnote"> ('+f0(q.bSalePre)+')</span></td>'+
+      '<td class="gb '+(q.bOp<0?'up':'')+'">'+f0(q.bOp)+'<span class="mnote"> ('+f0(q.bOpPre)+')</span></td>'+
       '<td class="gb"><b>'+pc(q.mgn)+'</b><span class="mnote"> ('+pc(q.mgnPre)+')</span></td>'+
       '<td class="'+(q.mgnGap>=0?'dn':'up')+'">'+sgn(q.mgnGap,1,'%p')+'</td></tr>';
   });
@@ -911,7 +912,7 @@ function renderQ2(){
   document.getElementById('q2Det').innerHTML = rows.map(function(r){
     return '<tr><td class="l">'+esc(r.name)+'</td><td class="mnote" style="text-align:center">'+r.b+'</td>'+
       '<td class="c'+(r.part?'':' mnote')+'">'+(r.m||'')+'</td>'+
-      '<td class="gb">'+fx(r.pre,2)+'</td><td>'+fx(r.cur,2)+'</td>'+
+      '<td class="gb">'+fx(r.pre,1)+'</td><td>'+fx(r.cur,1)+'</td>'+
       '<td class="'+(r.g>=0?'dn':'up')+'">'+sgn(r.g,1,'%')+'</td></tr>';
   }).join('') || '<tr><td colspan="6" class="c mnote" style="padding:18px">대상 매장이 없습니다.</td></tr>';
 
@@ -919,9 +920,9 @@ function renderQ2(){
   var v=band(q.sssg,D.grades.sssg);
   document.getElementById('q2Insight').innerHTML =
     '<b>'+nm+' · '+gTxt(v)+'</b>. '+q.n+'개점을 양쪽 다 온전히 영업한 달끼리 비교한 동일매장성장률(1~11월 누적)은 <b>'+sgn(q.sssg,1,'%')+'</b>'+
-    '('+fx(q.pre)+'억 → '+fx(q.cur)+'억)입니다. '+
-    (q.ps==null?'':'직영점 점당 월매출은 <b>'+fx(q.ps/100,2)+'억</b>(전년 동기 '+fx(q.psPre/100,2)+'억, '+sgn(q.psG,1,'%')+')입니다. ')+
-    '브랜드 손익(AMIS 종합판 26년 1~11월 누적)은 매출 '+fx(q.bSale)+'억 · 영업이익 '+fx(q.bOp)+'억으로 '+
+    '('+f0(q.pre)+'억 → '+f0(q.cur)+'억)입니다. '+
+    (q.ps==null?'':'직영점 점당 월매출은 <b>'+fx(q.ps/100,1)+'억</b>(전년 동기 '+fx(q.psPre/100,1)+'억, '+sgn(q.psG,1,'%')+')입니다. ')+
+    '브랜드 손익(AMIS 종합판 26년 1~11월 누적)은 매출 '+f0(q.bSale)+'억 · 영업이익 '+f0(q.bOp)+'억으로 '+
     '영업이익률 '+pc(q.mgn)+', 전년 동기 대비 <b>'+sgn(q.mgnGap,1,'%p')+'</b>입니다. '+
     (q.sssg<0 ? '기존점이 역성장 중이라면 외형 성장은 <b>신규 출점이 만든 것</b>이며, 출점을 멈추면 성장도 멈춥니다.' :
                 '기존점이 자력으로 성장하고 있어 신규 출점 없이도 외형이 유지됩니다.');
