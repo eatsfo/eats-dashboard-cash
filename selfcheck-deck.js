@@ -28,6 +28,7 @@
   }
   function sg(v, d, u) { return nz(v) ? ((v > 0 ? '+' : '') + f(v, d === undefined ? 1 : d) + (u || '')) : '–'; }
   function pct(v, d) { return nz(v) ? f(v, d === undefined ? 1 : d) + '%' : '–'; }
+  function eok(v) { return nz(v) ? f(v / 100, 1) : '–'; }   // 백만원 → 억원, 대시보드 Q2 표와 같은 자릿수
   function band(v, spec) {
     if (!nz(v) || !spec) return null;
     for (var i = 0; i < spec.cuts.length; i++) { if (spec.higher ? v >= spec.cuts[i] : v <= spec.cuts[i]) return 4 - i; }
@@ -123,7 +124,7 @@
     // Q2
     var l2 = [[{ t: mark(gSssg) + ' ' + (nz(q2.sssg) ? (q2.sssg >= 0 ? '동일매장 누적 성장' : '동일매장 누적 역성장') : '동일매장 비교 대상 없음') }]];
     if (nz(q2.sssg)) l2.push([{ t: '누적 동매성 ' + sg(q2.sssg, 1, '%') + ' (' + per + ' · ' + q2.n + '개점)', c: q2.sssg < 0 ? C.red : C.blue, b: true }]);
-    if (nz(q2.ps)) l2.push([{ t: per + ' 점당매출 ' + f(q2.ps, 0) + '백만(' + sg(q2.psG, 1, '%') + ')', c: q2.psG < 0 ? C.red : C.blue, b: true }]);
+    if (nz(q2.ps)) l2.push([{ t: per + ' 점당매출 ' + eok(q2.ps) + '억(' + sg(q2.psG, 1, '%') + ')', c: q2.psG < 0 ? C.red : C.blue, b: true }]);
     if (nz(q2.mgn)) l2.push([{ t: per + ' 영업이익률 ' + pct(q2.mgn) + '(' + sg(q2.mgnGap, 1, '%p') + ')', c: q2.mgnGap < 0 ? C.red : C.blue, b: true }]);
     // Q3 — 전년 동기 대비 증감 문구(증가 = 빨강, 감소 = 파랑)
     function yoy(cur, pre) {
@@ -220,7 +221,7 @@
 
     /* ═════ 3장. Q2 상세 ═════ */
     s = startSlide(pres, '2. [' + brand + '] 질적 KPI _ ' + per + ' 누적', p0 + 3, right);
-    y = summaryLine(s, [{ t: '동일매장 ' }, { t: sg(q2.sssg, 1, '%'), c: q2.sssg < 0 ? C.red : C.blue }, { t: ' · 점당매출 ' + f(q2.ps, 0) + '백만(' }, { t: sg(q2.psG, 1, '%'), c: q2.psG < 0 ? C.red : C.blue },
+    y = summaryLine(s, [{ t: '동일매장 ' }, { t: sg(q2.sssg, 1, '%'), c: q2.sssg < 0 ? C.red : C.blue }, { t: ' · 점당매출 ' + eok(q2.ps) + '억(' }, { t: sg(q2.psG, 1, '%'), c: q2.psG < 0 ? C.red : C.blue },
       { t: ') · 영업이익률 ' + pct(q2.mgn) + '(' }, { t: sg(q2.mgnGap, 1, '%p'), c: q2.mgnGap < 0 ? C.red : C.blue }, { t: ')' }], CY);
     var S3 = 14, R3 = { size: S3, align: 'right' };
     function dcell(v, txt) { return cell(txt, { size: S3, align: 'right', bold: true, color: !nz(v) ? C.black : (v < 0 ? C.red : C.blue) }); }
@@ -228,12 +229,12 @@
     var slG = (nz(q2.bSale) && q2.bSalePre) ? (q2.bSale / q2.bSalePre - 1) * 100 : null;
     var t3 = [
       [hcell('지표', { size: S3 }), hcell(per, { size: S3 }), hcell(perPre, { size: S3 }), hcell('증감', { size: S3 })],
-      [cell('동일매장 실매출 (' + q2.n + '개점)', { size: S3, align: 'left' }), cell(f(q2.cur), R3), cell(f(q2.pre), R3), dcell(q2.sssg, sg(q2.sssg, 1, '%'))],
-      [cell('점당 월매출 (직영점, 백만원)', { size: S3, align: 'left' }), cell(f(q2.ps, 0), R3), cell(f(q2.psPre, 0), R3), dcell(q2.psG, sg(q2.psG, 1, '%'))],
+      [cell('동일매장 실매출 (' + q2.n + '개점)', { size: S3, align: 'left' }), cell(f(q2.cur, 0), R3), cell(f(q2.pre, 0), R3), dcell(q2.sssg, sg(q2.sssg, 1, '%'))],
+      [cell('점당 월매출 (직영점)', { size: S3, align: 'left' }), cell(eok(q2.ps), R3), cell(eok(q2.psPre), R3), dcell(q2.psG, sg(q2.psG, 1, '%'))],
       [cell('평균 영업 매장수 (직영점)', { size: S3, align: 'left' }), cell(f(q2.psN, 1), R3), cell(f(q2.psNPre, 1), R3), cell(nz(q2.psN) && nz(q2.psNPre) ? sg(q2.psN - q2.psNPre, 1, '곳') : '–', R3)],
-      [cell('브랜드 매출', { size: S3, align: 'left' }), cell(f(q2.bSale), R3), cell(f(q2.bSalePre), R3), dcell(slG, sg(slG, 1, '%'))],
-      [cell('브랜드 영업이익', { size: S3, align: 'left' }), cell(f(q2.bOp), { size: S3, align: 'right', color: q2.bOp < 0 ? C.red : C.black }), cell(f(q2.bOpPre), R3),
-        nz(opG) ? dcell(opG, sg(opG, 1, '%')) : dcell(q2.bOp - q2.bOpPre, sg(q2.bOp - q2.bOpPre, 1, '억'))],
+      [cell('브랜드 매출', { size: S3, align: 'left' }), cell(f(q2.bSale, 0), R3), cell(f(q2.bSalePre, 0), R3), dcell(slG, sg(slG, 1, '%'))],
+      [cell('브랜드 영업이익', { size: S3, align: 'left' }), cell(f(q2.bOp, 0), { size: S3, align: 'right', color: q2.bOp < 0 ? C.red : C.black }), cell(f(q2.bOpPre, 0), R3),
+        nz(opG) ? dcell(opG, sg(opG, 1, '%')) : dcell(q2.bOp - q2.bOpPre, sg(q2.bOp - q2.bOpPre, 0, '억'))],
       [cell('영업이익률', { size: S3, align: 'left' }), cell(pct(q2.mgn), R3), cell(pct(q2.mgnPre), R3), dcell(q2.mgnGap, sg(q2.mgnGap, 1, '%p'))]
     ];
     var rh3 = 0.4;
@@ -245,7 +246,7 @@
       y += 0.4;
       var t3b = [[hcell('매장', { size: 12 }), hcell('비교한 달', { size: 12 }), hcell(py + '년', { size: 12 }), hcell(yy + '년', { size: 12 }), hcell('성장률', { size: 12 })]];
       low.forEach(function (r) {
-        t3b.push([cell(shortName(r.name), { size: 12, align: 'left' }), cell(r.m || '', { size: 12 }), cell(f(r.pre, 2), { size: 12, align: 'right' }), cell(f(r.cur, 2), { size: 12, align: 'right' }),
+        t3b.push([cell(shortName(r.name), { size: 12, align: 'left' }), cell(r.m || '', { size: 12 }), cell(f(r.pre, 1), { size: 12, align: 'right' }), cell(f(r.cur, 1), { size: 12, align: 'right' }),
           cell(sg(r.g, 1, '%'), { size: 12, align: 'right', color: r.g < 0 ? C.red : C.black })]);
       });
       s.addTable(t3b, { x: CX, y: y, w: CW, colW: [3.4, 1.8, 1.7, 1.7, CW - 8.6], rowH: 0.33, autoPage: false });
