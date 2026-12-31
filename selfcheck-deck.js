@@ -141,7 +141,7 @@
     var hasBal = nz(seed.bal);
     var l5 = hasBal ? [
       [{ t: (seed.bal > 0 ? '○' : '✕') + ' 현금 시드머니 잔고 ' }, { t: f(seed.bal, Math.abs(seed.bal) < 0.05 && seed.bal !== 0 ? 2 : 1) + '억', b: true, c: seed.bal > 0 ? C.blue : C.red },
-        { t: seed.bal > 0 ? '' : ' — 투자 재원 없음' }],
+        { t: seed.bal > 0 ? '' : ' — 투자 재원 없음' }, { t: seed.scope ? ' (' + seed.scope + ')' : '', s: 12 }],
       [{ t: '기초 ' + f(seed.base) + '억 + 당해 인정 ' + f(seed.cur50) + '억 · ' + per + ' 창출현금 ' + f(seed.cash) + '억' }]
     ] : [['– 시드머니 자료 없음']];
     var QW = 3.85, AW = CW - QW;
@@ -243,14 +243,14 @@
     if (low.length) {
       s.addText('동일매장 성장률 하위 ' + low.length + '개점', { x: CX, y: y, w: CW, h: 0.34, fontFace: FONT, fontSize: 14, bold: true, color: C.black, margin: 0, valign: 'middle' });
       y += 0.4;
-      var t3b = [[hcell('매장', { size: 12 }), hcell(perPre, { size: 12 }), hcell(per, { size: 12 }), hcell('성장률', { size: 12 })]];
+      var t3b = [[hcell('매장', { size: 12 }), hcell('비교한 달', { size: 12 }), hcell(py + '년', { size: 12 }), hcell(yy + '년', { size: 12 }), hcell('성장률', { size: 12 })]];
       low.forEach(function (r) {
-        t3b.push([cell(shortName(r.name), { size: 12, align: 'left' }), cell(f(r.pre, 2), { size: 12, align: 'right' }), cell(f(r.cur, 2), { size: 12, align: 'right' }),
+        t3b.push([cell(shortName(r.name), { size: 12, align: 'left' }), cell(r.m || '', { size: 12 }), cell(f(r.pre, 2), { size: 12, align: 'right' }), cell(f(r.cur, 2), { size: 12, align: 'right' }),
           cell(sg(r.g, 1, '%'), { size: 12, align: 'right', color: r.g < 0 ? C.red : C.black })]);
       });
-      s.addTable(t3b, { x: CX, y: y, w: CW, colW: [4.2, 2.1, 2.1, CW - 8.4], rowH: 0.33, autoPage: false });
+      s.addTable(t3b, { x: CX, y: y, w: CW, colW: [3.4, 1.8, 1.7, 1.7, CW - 8.6], rowH: 0.33, autoPage: false });
     }
-    caption(s, '※ 동일매장 = ' + per + '·' + perPre + ' 누적 실매출이 모두 있는 영업중 매장 · 점당 월매출 = 직영점 실매출 합 ÷ 영업 점·월 수(신규·폐점 매장도 영업한 달은 포함)\n'
+    caption(s, '※ 동일매장 = 영업중 매장(폐점 예정 제외)을 ' + py + '년·' + yy + '년 모두 온전히 영업한 달끼리만 비교(1~' + mon + '월) · 점당 월매출 = 직영점 실매출 합 ÷ 영업 점·월 수(신규·폐점 매장도 영업한 달은 포함)\n'
       + '※ 브랜드 매출·영업이익·영업이익률 = AMIS 종합판 브랜드 손익(누적)   ※ 출처: 매장별 아미스, 이랜드이츠 AMIS 종합판', BOTTOM - 0.45);
 
     /* ═════ 4장. Q3 상세 ═════ */
@@ -280,12 +280,12 @@
     var rh4 = 0.33;
     // 대안은 매장별로 적는다 — 표 맨 오른쪽 빈칸(브랜드 작성). 표 아래 의견 칸은 두지 않는다(2026-12-22 담당자 지정)
     s.addTable(t4, { x: CX, y: y, w: CW, colW: [2.5, 0.75, 1.2, 1.1, 1.2, 0.9, CW - 7.65], rowH: rh4, autoPage: false });
-    caption(s, '※ 부실매장 = 오픈 초기 2개월을 뺀 ' + per + ' 누적 영업이익(안분 후)이 적자인 영업중 직영점 · 표의 이익 = 영업이익(안분 후) · 최근 2개월 오픈·재오픈 매장은 판정 제외 · 연속 적자 = 기준월까지 이어진 적자 개월 수 · 대안 = 브랜드가 매장별로 작성 · 전년 동기 = 올해 판정대상 매장 중 ' + perPre + ' 누적 영업이익이 적자였던 매장 수   ※ 출처: 매장별 아미스', BOTTOM - 0.42);
+    caption(s, '※ 부실매장 = 오픈 초기 2개월을 뺀 ' + per + ' 누적 영업이익(안분 후)이 적자인 영업중 직영점 · 표의 이익 = 영업이익(안분 후) · 최근 2개월 오픈·재오픈 매장과 폐점 확정 매장은 판정 제외 · 연속 적자 = 기준월까지 이어진 적자 개월 수 · 대안 = 브랜드가 매장별로 작성 · 전년 동기 = 올해 판정대상 매장 중 ' + perPre + ' 누적 영업이익이 적자였던 매장 수   ※ 출처: 매장별 아미스', BOTTOM - 0.42);
 
     /* ═════ 5장. Q5 상세 ═════ */
     s = startSlide(pres, '5. [' + brand + '] 현금 시드머니 _ ' + per + ' 누적', p0 + 5, right);
     y = summaryLine(s, hasBal
-      ? [{ t: '사용가능 잔고 ' }, { t: f(seed.bal, Math.abs(seed.bal) < 0.05 && seed.bal !== 0 ? 2 : 1) + '억', c: seed.bal > 0 ? C.blue : C.red }, { t: seed.bal > 0 ? ' — 투자 재원 보유' : ' — 투자 재원 없음' }]
+      ? [{ t: '사용가능 잔고 ' }, { t: f(seed.bal, Math.abs(seed.bal) < 0.05 && seed.bal !== 0 ? 2 : 1) + '억', c: seed.bal > 0 ? C.blue : C.red }, { t: (seed.bal > 0 ? ' — 투자 재원 보유' : ' — 투자 재원 없음') + (seed.scope ? ' (' + seed.scope + ')' : '') }]
       : [{ t: '시드머니 자료 없음' }], CY);
     var S5 = 14, L5 = { size: S5, align: 'left' }, R5 = { size: S5, align: 'right' };
     var t5 = [

@@ -325,14 +325,14 @@
   <section data-pane="q2" hidden>
     <div class="panel">
       <h2>Q2. 현재 브랜드의 질적 KPI 지표는 성장하고 있나요?</h2>
-      <p class="sub">CHECK POINT — 동일매장성장률 · <b>26년 1~11월 vs 25년 1~11월 누적 비교</b> · 양쪽 기간 모두 매출이 있는 영업중 매장만</p>
+      <p class="sub">CHECK POINT — 동일매장성장률 · <b>25년과 26년 모두 온전히 영업한 달끼리만 비교</b>(1~11월 누적) · 영업중 매장만(폐점·폐점 예정 제외)</p>
       <div class="scroll"><table><thead>
         <tr><th rowspan="2">브랜드</th>
-            <th class="grp" colspan="5">동일매장 비교 <span class="mnote">(매장별 아미스 · 26년 1~11월 vs 25년 1~11월)</span></th>
+            <th class="grp" colspan="5">동일매장 비교 <span class="mnote">(매장별 아미스 · 1~11월 중 양쪽 다 온전히 영업한 달)</span></th>
             <th class="grp gb" colspan="2">점당 월매출 <span class="mnote">(직영점 · 1~11월 평균)</span></th>
             <th class="grp gb" colspan="4">브랜드 손익 <span class="mnote">(AMIS 종합판 · 26년 1~11월 누적)</span></th></tr>
         <tr><th>대상<br>매장수</th><th>제외<br>(신규·폐점)</th>
-            <th class="gb">25년 1~11월<br>실매출</th><th>26년 1~11월<br>실매출</th>
+            <th class="gb">25년<br>실매출</th><th>26년<br>실매출</th>
             <th class="gb">동일매장<br>성장률 · 등급</th>
             <th class="gb">26년<br><span class="mnote">(25년)</span></th><th>전년<br>동기비</th>
             <th class="gb">매출</th><th class="gb">영업이익</th>
@@ -342,20 +342,24 @@
     </div>
     <div class="panel">
       <h2>매장별 상세 — 동일매장성장률</h2>
-      <p class="sub" id="q2DetSub">단위 억원 · 실매출(부가세 제외) · 1~11월 누적 · 성장률 낮은 순</p>
-      <div class="scroll"><table><thead>
-        <tr><th>매장</th><th>브랜드</th><th class="gb">25년 1~11월</th><th>26년 1~11월</th><th>성장률</th></tr>
+      <p class="sub" id="q2DetSub">단위 억원 · 실매출(부가세 제외) · 1~11월 누적 · 성장률 높은 순</p>
+      <div class="scroll" id="q2DetBox"><table><thead>
+        <tr><th>매장</th><th>브랜드</th><th class="c">비교한 달</th><th class="gb">25년</th><th>26년</th><th>성장률</th></tr>
       </thead><tbody id="q2Det"></tbody></table></div>
       <details class="notes"><summary>산출 기준 · 주석</summary><div class="nbody">
-        ※ <b>대상</b> — 26년 1~11월·25년 1~11월 <b>누적 실매출이 양쪽 모두 0보다 큰</b> 영업중 매장. 신규·폐점 매장은 자동으로 빠집니다<br>
-        ※ <b>매출</b> — 실매출(부가세 제외) · <b>1~11월 누적 비교</b>. Q1·Q3와 기간을 맞췄습니다 — 단월 비교는 리뉴얼 공사·휴점이 걸린 달 하나가 브랜드 지표를 통째로 흔듭니다<br>
-        ※ <b>동일매장성장률</b> — 26년 누적 매출 ÷ 25년 누적 매출 − 1<br>
+        ※ <b>대상</b> — 영업중 매장 중 25년과 26년에 <b>비교할 수 있는 같은 달이 하나라도 있는</b> 매장. 겹치는 달이 없는 신규·폐점 매장은 빠집니다<br>
+        ※ <b>비교하는 달</b> — 매장마다 <b>25년·26년 모두 온전히 영업한 달만</b> 더합니다. 한쪽이라도 매출이 없거나 오픈·리뉴얼로 며칠만 영업한 달은 양쪽에서 함께 뺍니다. 예) 애슐리 잠실롯데캐슬점은 26년 8월에 17일만 영업해 8월을 뺍니다<br>
+        ※ <b>온전한 달</b> — 쉰 날이 그 매장의 평소(중앙값)보다 <b>5일 넘게 많지 않은 달</b>. 의무휴업처럼 늘 쉬는 날은 걸리지 않습니다. 영업일수는 <b>기간별매출분석</b>(일별 매장매출)에서 매출이 있는 날을 셉니다. 대리점은 여러 점포를 합친 한 줄이라 적용하지 않습니다
+        <div id="q2ClosedList"></div>
+        <div id="q2SkipList"></div>
+        ※ <b>매출</b> — 실매출(부가세 제외) · <b>1~11월 누적</b>. Q1·Q3와 기간을 맞췄습니다 — 단월 비교는 리뉴얼 공사·휴점이 걸린 달 하나가 브랜드 지표를 통째로 흔듭니다<br>
+        ※ <b>동일매장성장률</b> — 비교하는 달의 26년 매출 합 ÷ 25년 매출 합 − 1<br>
         ※ <b>등급</b> — 우수 +3% 이상 · 양호 0~3% · 보통 −3~0% · 미흡 −7~−3% · 부진 −7% 미만<br>
         ※ <b>점당 월매출</b> — 직영점 실매출 합 ÷ 직영점 영업 점·월 수(매출이 있는 매장×월) · 26년 1~11월과 25년 1~11월을 같은 식으로 계산 · 원천은 매장별 아미스 [26]·[25]. 대리점은 매장별이 아니라 합산 1줄이라 뺍니다. 신규·폐점 매장도 영업한 달은 포함하므로 <b>매장 구성이 바뀌면 값이 움직입니다</b>(소형 매장 출점이 늘면 내려감) — 판정 점수에는 쓰지 않는 참고 지표입니다<br>
         ※ <b>브랜드 손익</b> — 매출·영업이익·영업이익률은 <b>이랜드이츠 AMIS 종합판 2611</b> [Data]의 브랜드 손익을 그대로 씁니다. 기간은 Q1·Q3와 맞춰 <b>26년 1~11월 누적</b>입니다. Q2는 브랜드를 통째로 보는 지표라 매장을 합산하지 않으며, 매장 단위로 내려가 보는 Q3와 대상이 다른 것은 그 때문입니다<br>
         ※ <b>전년 동기비</b> — 각 월 '전년' 열의 합(= 25년 1~11월 실적)과 비교 · 단위는 %p<br>
-        ※ <b>브랜드 구분</b> — 피자몰은 PM·PT·OM 통합 · 델리는 델리바이애슐리 · 기타는 더카페·반궁·테루·스테이크어스·아시아문·후원·다구오·루고·페르케노·뺑드프랑스 합계 · 전사는 이랜드이츠 법인 전체(CK·유지보수 등 비매장 포함)<br>
-        ※ <b>출처</b> — 동일매장 비교는 매장별 아미스_2611 [26]·[25] · 브랜드 손익은 이랜드이츠_AMIS_종합판_2611 [Data]
+        ※ <b>브랜드 구분</b> — <b>피자몰은 손익센터 PT(피자몰V2)만</b> — 뷔페(PM)·가맹(OM)은 브랜드 행에 넣지 않고 전사에만 포함하므로 브랜드 합계와 전사가 다릅니다 · 델리는 델리바이애슐리 · 기타는 더카페·반궁·테루·스테이크어스·아시아문·후원·다구오·루고·페르케노·뺑드프랑스 합계 · 전사는 이랜드이츠 법인 전체(CK·유지보수 등 비매장 포함)<br>
+        ※ <b>출처</b> — 동일매장 비교는 매장별 아미스_2611 [26]·[25] · 영업일수는 기간별매출분석 2501~2511·2601~2611 · 브랜드 손익은 이랜드이츠_AMIS_종합판_2611 [Data]
       </div></details>
     </div>
   </section>
@@ -364,7 +368,7 @@
   <section data-pane="q3" hidden>
     <div class="panel">
       <h2>Q3. 부실매장은 정리되었나요?</h2>
-      <p class="sub">CHECK POINT — 부실매장 개수 0, 손실액 등의 변화 · 이사회 원칙대로 <b>신규점만이 아니라 기존점을 포함한 전 매장</b>에서 보되, <b>오픈 2개월이 안 된 매장은 뺍니다</b></p>
+      <p class="sub">CHECK POINT — 부실매장 개수 0, 손실액 등의 변화 · 이사회 원칙대로 <b>신규점만이 아니라 기존점을 포함한 전 매장</b>에서 보되, <b>오픈 2개월이 안 된 매장과 폐점이 확정된 매장은 뺍니다</b></p>
       <div class="flow" id="q3Flow"></div>
       <div class="cutbar" id="q3Cut"></div>
       <div class="scroll"><table><thead>
@@ -387,6 +391,7 @@
         ※ <b>대상</b> — 아미스 [26] 손익센터 중 <b>영업중 직영점</b>. 대리점·폐업 매장은 제외합니다<br>
         ※ <b>대상 제외</b> — <b>최근 2개월(26.10~26.11)에 오픈·재오픈한 매장</b>과 기준월 이후(12월) 오픈분은 판정하지 않습니다. 오픈 두 달이 안 되면 정상 영업 성적이 아니고, 리뉴얼 재오픈은 직전 달 손익에 구 매장 운영·공사분이 섞입니다
         <div id="q3RecentList"></div>
+        <div id="q3ClosedList"></div>
         ※ <b>영업이익</b> — <b>안분후</b>(브랜드 공통비 배부 후) 기준입니다<br>
         ※ <b>기간</b> — 누적 = 2601~2611 합계 · 당월 = 2611 단월 · 전년 동기 = 같은 코스트센터의 2501~2511 / 2511<br>
         ※ <b>오픈 초기 2개월 차감</b> — 누적에서 <b>비용이 처음 잡히는 달과 그다음 달</b>을 뺍니다(오픈월이 아니라 비용 발생 첫 달이 기준). 두 달 합이 흑자면 빼지 않고, 25년에 걸친 달은 26년 누적에 없으므로 뺄 것이 없습니다. 차감 후 영업한 달이 남지 않는 매장은 판정하지 않습니다
@@ -396,6 +401,7 @@
         ※ <b>당월 적자</b> — 계절성·일시 요인이 섞여 등급에 쓰지 않습니다. 표에는 참고로 싣고 흐리게 표시합니다<br>
         ※ <b>연속 적자</b> — 기준월부터 거슬러 올라가며 연속으로 적자인 개월 수(최대 7)<br>
         ※ <b>오픈일</b> — 신규오픈점피드백 [CAPEX·오픈매장]이 정본입니다. 그 파일에 없는 매장은 아미스 오픈일자를 쓰고 날짜 옆에 <b>*</b>를 붙입니다<br>
+        ※ <b>피자몰</b> — 손익센터 PT로 시작하는 매장만 봅니다. 뷔페(PM) 직영 10곳은 전사 판정 대상에만 들어갑니다<br>
         ※ <b>매장 수</b> — 손익센터 기준이라 정의집 store-list 444개와 다릅니다. 대리점은 통합 손익센터로 잡혀 개별 매장으로 세지 않습니다
       </div></details>
     </div>
@@ -421,6 +427,7 @@
         ※ 사용가능 잔고 = 26년 기초 + 당해 창출현금의 50% + 성장엔진 부여 − 배당액<br>
         ※ <b>버전은 하나</b>입니다 — 8월판부터 (지주제출)·(브랜드공지) 구분 없이 <b>[11월_261215(최종)]</b> 한 시트를 씁니다<br>
         ※ 시드머니 유무(O/X)는 원본 파일의 판정을 그대로 표시합니다<br>
+        ※ <b>피자몰은 통합(PT·PM·OM) 기준</b>입니다 — 원본이 피자몰을 한 줄로 관리해 기초 잔고가 PT로 나뉘어 있지 않습니다. Q1~Q3는 PT만 봅니다<br>
         ※ "기타"는 원본의 <b>프차 · 카페</b>를 합산한 값입니다(합산 대상은 브랜드명 옆에 표시) · 원본의 "법인" 행은 전사로 표시합니다<br>
         ※ <b>파이낸스(금융부문)는 외식 브랜드가 아니라 제외</b>합니다. 따라서 "기타"는 프차·카페만 합산한 값입니다<br>
         ※ 출처 현금시드머니_261215 [11월_261215(최종)]
@@ -635,7 +642,7 @@ function curKey(){ return BRAND==='전체' ? '전사' : BRAND; }
 /* ── 자가점검 PPT 추출 ──
    양식은 selfcheck-deck.js 한 곳에만 있다(여기에는 숫자·문구를 적지 않는다).
    라이브러리(pptxgen.bundle.js)는 버튼을 처음 누를 때만 불러온다. 양식을 고치면 PPT_VER를 올려 캐시를 끊는다. */
-var PPT_VER='261222e', _pptLib=null, PPT_OPEN=false, PPT_SEL={};
+var PPT_VER='261231e', _pptLib=null, PPT_OPEN=false, PPT_SEL={};
 function pptList(){ return ORD.filter(function(b){ return PPT_SEL[b] && D.brands[b]; }); }
 function pptGoText(){ var n=pptList().length; return n ? n+'개 브랜드 받기 ('+(n*5)+'장)' : '브랜드를 선택하세요'; }
 function pptPopHtml(){
@@ -728,7 +735,7 @@ function renderVerdict(){
       ['회수기간 목표 달성', b.q1.payN? (b.q1.payOk+' / '+b.q1.payN+'개점') : '–']
     ],'q1'],
     ['Q2','브랜드 질적 KPI는 성장 중인가?',gs.q2,[
-      ['동일매장성장률 <span class="mnote">(26년 1~11월 vs 25년 1~11월)</span>', sgn(b.q2.sssg,1,'%')],
+      ['동일매장성장률 <span class="mnote">(1~11월 중 양쪽 다 온전히 영업한 달)</span>', sgn(b.q2.sssg,1,'%')],
       ['대상 매장수 <span class="mnote">(제외 '+b.q2.ex+')</span>', b.q2.n+'개점'],
       ['점당 월매출 <span class="mnote">(직영점 · 전년 동기비 '+(b.q2.psG==null?'–':sgn(b.q2.psG,1,'%'))+')</span>', b.q2.ps==null?'–':fx(b.q2.ps/100,2)+'억'],
       ['영업이익률 <span class="mnote">(AMIS 종합판)</span>', pc(b.q2.mgn)],
@@ -741,7 +748,7 @@ function renderVerdict(){
       ['누적 손실액', fx(b.q3.lcu)+'억']
     ],'q3'],
     ['Q5','투자할 현금(시드머니)은 준비됐나?',gs.q5,[
-      ['사용가능 잔고 <span class="mnote">('+VER+')</span>', fb(s.bal)+'억'],
+      ['사용가능 잔고 <span class="mnote">('+(s.scope||VER)+')</span>', fb(s.bal)+'억'],
       ['시드머니 유무', s.has||'–'],
       ['26년 11월 창출현금', fx(s.cash)+'억'],
       ['26년 기초 + 당해(50%)', fx(s.base)+' + '+fx(s.cur50)+'억']
@@ -885,20 +892,33 @@ function renderQ2(){
   document.getElementById('q2Sum').innerHTML=h;
 
   var rows=D.q2stores.filter(function(r){ return BRAND==='전체'||r.b===BRAND; })
-                     .sort(function(a,b){ return a.g-b.g; });
-  var shown = BRAND==='전체' ? rows.slice(0,40) : rows;
-  document.getElementById('q2DetSub').innerHTML='단위 억원 · 실매출(부가세 제외) · 성장률 낮은 순'+
-    (BRAND==='전체' ? ' · 전사 '+rows.length+'개점 중 <b>하위 40개점</b>만 표시(브랜드를 선택하면 전체)' : ' · <b>'+rows.length+'개점</b>');
-  document.getElementById('q2Det').innerHTML = shown.map(function(r){
+                     .sort(function(a,b){ return b.g-a.g; });   // + → − 순
+  var box=document.getElementById('q2DetBox');                          // 전사는 매장이 많아 표 안에서 스크롤
+  box.style.maxHeight = BRAND==='전체' ? '640px' : ''; box.style.overflowY = BRAND==='전체' ? 'auto' : '';
+  document.getElementById('q2DetSub').innerHTML='단위 억원 · 실매출(부가세 제외) · 성장률 높은 순(+ → −) · <b>'+rows.length+'개점</b>';
+  var cl=(D.q2closed||[]).filter(function(r){ return BRAND==='전체'||r.b===BRAND; });
+  document.getElementById('q2ClosedList').innerHTML = cl.length
+    ? '※ <b>폐점·폐점 예정이라 뺀 매장 '+cl.length+'곳</b><span class="mnote">(FA 외식팀 오픈·폐업 공유 기준 · 괄호는 영업종료일)</span> — '
+      +cl.map(function(r){ return esc(r.name)+'('+r.close.slice(2).replace(/-/g,'.')+')'; }).join(' / ')
+    : '';
+  var sk=(D.q2skip||[]).filter(function(r){ return BRAND==='전체'||r.b===BRAND; }), bySt={}, ks=[];
+  sk.forEach(function(r){ var k=r.b+'|'+r.name; if(!bySt[k]){ bySt[k]=[]; ks.push(k); }
+    bySt[k].push(String(r.ym).slice(2,4)+'.'+String(r.ym).slice(4)+'('+r.d+'일)'); });
+  document.getElementById('q2SkipList').innerHTML = ks.length
+    ? '<b>온전히 영업하지 않아 뺀 달 '+ks.length+'곳</b><span class="mnote">(괄호는 그 달의 영업일수)</span> — '
+      +ks.map(function(k){ return esc(k.split('|')[1])+' '+bySt[k].join('·'); }).join(' / ')
+    : '<span class="mnote">온전히 영업하지 않아 뺀 달이 없습니다.</span>';
+  document.getElementById('q2Det').innerHTML = rows.map(function(r){
     return '<tr><td class="l">'+esc(r.name)+'</td><td class="mnote" style="text-align:center">'+r.b+'</td>'+
+      '<td class="c'+(r.part?'':' mnote')+'">'+(r.m||'')+'</td>'+
       '<td class="gb">'+fx(r.pre,2)+'</td><td>'+fx(r.cur,2)+'</td>'+
       '<td class="'+(r.g>=0?'dn':'up')+'">'+sgn(r.g,1,'%')+'</td></tr>';
-  }).join('') || '<tr><td colspan="5" class="c mnote" style="padding:18px">대상 매장이 없습니다.</td></tr>';
+  }).join('') || '<tr><td colspan="6" class="c mnote" style="padding:18px">대상 매장이 없습니다.</td></tr>';
 
   var q=D.brands[curKey()].q2, nm=(BRAND==='전체'?'전사':BRAND);
   var v=band(q.sssg,D.grades.sssg);
   document.getElementById('q2Insight').innerHTML =
-    '<b>'+nm+' · '+gTxt(v)+'</b>. 양쪽 기간 모두 매출이 있는 '+q.n+'개점의 동일매장성장률(1~11월 누적)은 <b>'+sgn(q.sssg,1,'%')+'</b>'+
+    '<b>'+nm+' · '+gTxt(v)+'</b>. '+q.n+'개점을 양쪽 다 온전히 영업한 달끼리 비교한 동일매장성장률(1~11월 누적)은 <b>'+sgn(q.sssg,1,'%')+'</b>'+
     '('+fx(q.pre)+'억 → '+fx(q.cur)+'억)입니다. '+
     (q.ps==null?'':'직영점 점당 월매출은 <b>'+fx(q.ps/100,2)+'억</b>(전년 동기 '+fx(q.psPre/100,2)+'억, '+sgn(q.psG,1,'%')+')입니다. ')+
     '브랜드 손익(AMIS 종합판 26년 1~11월 누적)은 매출 '+fx(q.bSale)+'억 · 영업이익 '+fx(q.bOp)+'억으로 '+
@@ -942,11 +962,13 @@ function renderQ3Flow(){
   var b=D.brands[curKey()], q=b.q3, g=q3Grade(b);
   var raw=q.tot+(q.noData||0)+(q.recent||0);    // 아무것도 빼기 전 손익센터 수
   var ratio=q.tot? q.cu/q.tot*100 : null;
+  var ncl=(D.q3closed||[]).filter(function(r){ return BRAND==='전체'||r.b===BRAND; }).length;
   var only=D.q3stores.filter(function(r){
     return (BRAND==='전체'||r.b===BRAND) && r.kind!=='누적'; }).length;
   var steps=[
     ['STEP 1','판정 대상 고르기',
-     '아미스 손익센터의 <b>영업중 직영점</b>만 봅니다. 대리점·폐업 매장은 뺍니다.',
+     '아미스 손익센터의 <b>영업중 직영점</b>만 봅니다. 대리점·폐업 매장은 뺍니다.'
+     +(ncl? ' 폐점이 확정된 <b>'+ncl+'개점</b>도 이미 정리하기로 한 매장이라 뺍니다.' : ''),
      raw+'개점'],
     ['STEP 2','최근 2개월 오픈 빼기',
      '26.10 이후 오픈·재오픈한 <b>'+(q.recent||0)+'개점</b>은 아직 정상 영업 성적이 아니라 판정하지 않습니다. '
@@ -994,6 +1016,14 @@ function renderQ3Excl(){
         +'<td class="c mnote">'+r.state+'</td></tr>';
     }).join('')+'</tbody></table></div>';
 }
+/* 폐점이 확정돼 판정에서 뺀 매장 */
+function renderQ3Closed(){
+  var rows=(D.q3closed||[]).filter(function(r){ return BRAND==='전체'||r.b===BRAND; });
+  document.getElementById('q3ClosedList').innerHTML = rows.length
+    ? '※ <b>폐점 확정이라 뺀 매장 '+rows.length+'곳</b><span class="mnote">(FA 외식팀 오픈·폐업 공유 기준 · 전년 동기 수에서도 함께 뺌 · 괄호는 영업종료일, 1~11월 영업이익 합계 억원)</span> — '
+      +rows.map(function(r){ return esc(r.name)+'('+r.close.slice(2).replace(/-/g,'.')+', '+fx(r.cum,2)+')'; }).join(' / ')
+    : '';
+}
 /* 최근 2개월 오픈이라 판정에서 뺀 매장 */
 function renderQ3Recent(){
   var el=document.getElementById('q3RecentList'); if(!el) return;
@@ -1008,7 +1038,7 @@ function renderQ3Recent(){
     }).join('')+'</tbody></table></div>';
 }
 function renderQ3(){
-  renderQ3Flow(); renderQ3Excl(); renderQ3Recent();
+  renderQ3Flow(); renderQ3Excl(); renderQ3Recent(); renderQ3Closed();
   var h='';
   var list = BRAND==='전체' ? ORD.concat(['전사']) : [curKey()];
   list.forEach(function(bk){
@@ -1074,7 +1104,7 @@ function renderQ5(){
     var s=seedOf(bk)||{}, v=q5Grade(bk);
     var nm = bk==='전사' ? '전사 (법인)' : bk;
     h+='<tr'+(bk==='전사'?' class="gtot"':'')+'>'+
-      '<td>'+nm+(s.parts&&s.parts.length>1?' <span class="mnote">('+s.parts.join('·')+')</span>':'')+'</td>'+
+      '<td>'+nm+(s.parts&&s.parts.length>1?' <span class="mnote">('+s.parts.join('·')+')</span>':'')+(s.scope?' <span class="mnote">(통합)</span>':'')+'</td>'+
       '<td class="gb">'+fx(s.inv)+'</td><td>'+fx(s.used)+'</td>'+
       '<td class="'+(s.op<0?'up':'')+'">'+fx(s.op)+'</td><td class="'+(s.cash<0?'up':'dn')+'">'+fx(s.cash)+'</td>'+
       '<td class="gb">'+fx(s.base)+'</td><td>'+fx(s.cur50)+'</td><td>'+fx(s.growth)+'</td><td>'+fx(s.div)+'</td>'+
@@ -1109,7 +1139,7 @@ function renderQ5(){
 
   var v=q5Grade(bk);
   document.getElementById('q5Insight').innerHTML =
-    '<b>'+nm+' · '+gTxt(v)+'</b>. '+VER+' 기준 사용가능 잔고는 <b>'+fb(s.bal)+'억</b>이고 시드머니 판정은 <b>'+(s.has||'–')+'</b>입니다. '+
+    '<b>'+nm+' · '+gTxt(v)+'</b>. '+(s.scope?'<span class="mnote">('+s.scope+')</span> ':'')+VER+' 기준 사용가능 잔고는 <b>'+fb(s.bal)+'억</b>이고 시드머니 판정은 <b>'+(s.has||'–')+'</b>입니다. '+
     '26년 11월 누적 창출현금은 '+fx(s.cash)+'억입니다. '+
     (BRAND==='전체'
       ? '브랜드별로 보면 잔고가 애슐리 '+fb((seedOf('애슐리')||{}).bal)+'억에 몰려 있고, <b>자연별곡 '+fb((seedOf('자연별곡')||{}).bal)+'억 · 프랑제리 '+fb((seedOf('프랑제리')||{}).bal)+'억은 마이너스</b>라 신규 투자를 낼 수 없습니다. 법인 잔고를 근거로 개별 브랜드의 상정을 허용할지가 배분 원칙의 쟁점입니다.'
@@ -1154,7 +1184,7 @@ fetch('invest-data.json',{cache:'no-store'}).then(function(r){
 </script>
 
 <script type="application/json" id="fable-data">
-{"asof": "2026-11-30", "kpi": {"자가점검_5단계_투자가능(개)": 0, "자가점검_5단계_조건부가능(개)": 4, "자가점검_5단계_보완필요(개)": 1, "자가점검_5단계_재검토(개)": 1, "자가점검_5단계_투자보류(개)": 2, "자가점검_종합점수_전사(100점만점)": 71.9, "자가점검_도전가능선(점)": 65, "Q1_대상매장_최근12개월(개)": 33, "Q1_목표미설정_제외(개)": 7, "Q1_매출달성율_평균(%)": 90.3, "Q1_영업이익달성율_안분후_평균(%)": 65.4, "Q1_CAPEX집행율_평균(%)": 118.0, "Q1_회수기간달성(개점)": "8/32", "Q2_동일매장성장률_전사_26년1~11월누적(%)": 4.7, "Q2_대상매장(개)": 217, "Q2_영업이익률_법인_26년1~11월누적(%)": 8.4, "Q2_영업이익률_전년동기비(%p)": 0.8, "Q2_영업이익_법인_26년1~11월누적(억)": 474.8, "Q3_부실매장(개)": 34, "Q3_판정대상_영업중직영(개)": 244, "Q3_전년동기_부실매장(개)": 52, "Q3_누적손실액(억)": -21.1, "Q3_당월적자매장(개)": 39, "Q3_최근오픈_판정제외(개)": 8, "Q5_사용가능잔고_법인(억)": 273.8, "Q5_창출현금_법인_11월누적(억)": 233.8, "Q5_사용자본_법인(억)": 1007.0, "Q5_애슐리잔고(억)": 310.1, "Q5_시드머니X_브랜드": "자연별곡·프랑제리"}, "risks": ["Q1 — 최근 12개월 오픈 40개점 중 7개점이 달성율 평균에서 빠져 있음. 10~11월 오픈 4개점(피자몰 천안서북 · 애슐리 성남 · 로운 롯데몰 수지 · 애슐리 롯데수지)은 운영 2개월 미만이라 달성율 집계 전(이사회 목표는 있음)이고, 애슐리 성수뮤지엄·성수낙낙·프랑제리 마곡사옥 3개점은 이사회 목표가 없음", "Q1 — 대상 33개점의 매출은 목표의 90.3%인데 공통비 안분 후 영업이익은 65.4%(10월 93.2%·73.4%). 회수기간 목표를 지킨 매장은 32개 중 8개", "Q1 — 9월 오픈 4개점이 새로 집계에 들어옴. 영업이익 달성율은 피자몰 김해 100.9% · 신제주 44.8% · 애슐리 파주 35.4% · 로운 동부산 14.5%. 애슐리 매출·영익 달성율은 99.0%·84.8% → 94.8%·76.3%", "Q1 — 델리(매출 59.7%·영익 47.3%)·로운(74.2%·40.2%)·자연별곡(87.8%·-30.5%)·프랑제리(63.7%·10.7%)가 목표에 크게 미달", "Q3 — 판정 대상 244개 중 부실매장 34개(전년 52개, 18개 감소, 누적손실 -21.1억). 애슐리 11 · 로운 6 · 리미니 5 · 프랑제리 4 · 델리 2 · 자연별곡 2 · 피자몰 2 · 기타 2", "Q3 — 애슐리 부실매장이 9 → 11개로 늘었고, 로운은 17개 중 6개(35.3%)로 10월(41.2%)보다 줄었음. 11월 단월 적자 매장은 전사 39개(10월 45개 · 전년 11월 42개)", "Q5 — 자연별곡(-14.6억)·프랑제리(-0.04억) 잔고 마이너스로 시드머니 X. 점수와 무관하게 투자 보류로 고정", "종합점수 — 전사 72.9 → 71.9 · 애슐리 83.3 → 79.2 · 피자몰 82.3 → 81.3 · 로운 50.0 → 47.9(10월 대비). 5단계 분포는 그대로"], "decisions": ["Q1 집계 제외 7개점 — 10~11월 오픈 4개점은 운영 2개월이 차는 달부터 자동 집계, 목표 없는 3개점은 이사회 승인 목표 확인 필요", "Q3 부실매장 정리 계획 확정(부실 34곳, 애슐리 11곳·로운 6곳 우선) — 4분기", "브랜드 가이드 재확정 — 애슐리·피자몰·리미니·델리는 조건부 가능(65점 이상) · 로운은 보완 필요 · 기타는 재검토 · 자연별곡·프랑제리는 재원 부재로 상정 보류 — 4분기"]}
+{"asof": "2026-11-30", "kpi": {"자가점검_5단계_투자가능(개)": 1, "자가점검_5단계_조건부가능(개)": 2, "자가점검_5단계_보완필요(개)": 2, "자가점검_5단계_재검토(개)": 1, "자가점검_5단계_투자보류(개)": 2, "자가점검_종합점수_전사(100점만점)": 59.4, "자가점검_도전가능선(점)": 65, "Q1_대상매장_최근12개월(개)": 33, "Q1_목표미설정_제외(개)": 7, "Q1_매출달성율_평균(%)": 90.3, "Q1_영업이익달성율_안분후_평균(%)": 65.4, "Q1_CAPEX집행율_평균(%)": 118.0, "Q1_회수기간달성(개점)": "8/32", "Q2_동일매장성장률_전사_26년1~11월_온전히영업한달비교(%)": -2.2, "Q2_대상매장(개)": 209, "Q2_영업이익률_법인_26년1~11월누적(%)": 8.4, "Q2_영업이익률_전년동기비(%p)": 0.8, "Q2_영업이익_법인_26년1~11월누적(억)": 474.8, "Q3_부실매장(개)": 28, "Q3_판정대상_영업중직영(개)": 237, "Q3_전년동기_부실매장(개)": 47, "Q3_누적손실액(억)": -16.3, "Q3_당월적자매장(개)": 33, "Q3_최근오픈_판정제외(개)": 7, "Q3_폐점확정_판정제외(개)": 8, "Q5_사용가능잔고_법인(억)": 273.8, "Q5_창출현금_법인_11월누적(억)": 233.8, "Q5_사용자본_법인(억)": 1007.0, "Q5_애슐리잔고(억)": 310.1, "Q5_시드머니X_브랜드": "자연별곡·프랑제리"}, "risks": ["Q1 — 최근 12개월 오픈 40개점 중 7개점이 달성율 평균에서 빠져 있음. 10~11월 오픈 4개점(피자몰 천안서북 · 애슐리 성남 · 로운 롯데몰 수지 · 애슐리 롯데수지)은 운영 2개월 미만이라 달성율 집계 전(이사회 목표는 있음)이고, 애슐리 성수뮤지엄·성수낙낙·프랑제리 마곡사옥 3개점은 이사회 목표가 없음", "Q1 — 대상 33개점의 매출은 목표의 90.3%인데 공통비 안분 후 영업이익은 65.4%(10월 93.2%·73.4%). 회수기간 목표를 지킨 매장은 32개 중 8개", "Q1 — 9월 오픈 4개점이 새로 집계에 들어옴. 영업이익 달성율은 피자몰 김해 100.9% · 신제주 44.8% · 애슐리 파주 35.4% · 로운 동부산 14.5%. 애슐리 매출·영익 달성율은 99.0%·84.8% → 94.8%·76.3%", "Q1 — 델리(매출 59.7%·영익 47.3%)·로운(74.2%·40.2%)·자연별곡(87.8%·-30.5%)·프랑제리(63.7%·10.7%)가 목표에 크게 미달", "Q3 — 판정 대상 237개 중 부실매장 28개(전년 47개, 19개 감소, 누적손실 -16.3억, 폐점 확정 매장 8곳 제외). 애슐리 8 · 로운 5 · 리미니 3 · 프랑제리 4 · 델리 2 · 자연별곡 2 · 피자몰(PT) 1 · 피자몰 뷔페(PM) 1 · 기타 2", "Q3 — 애슐리 부실매장은 116개 중 8개(전년 동기 8개), 로운은 16개 중 5개(31.2%). 11월 단월 적자 매장은 전사 33개(전년 11월 38개). 12-31부터 폐점 확정 매장을 빼 10월 수치와 직접 비교 불가", "Q5 — 자연별곡(-14.6억)·프랑제리(-0.04억) 잔고 마이너스로 시드머니 X. 점수와 무관하게 투자 보류로 고정", "종합점수 — 전사 59.4 · 애슐리 66.7 · 리미니 79.2 · 피자몰(PT) 87.5 · 델리 43.8 · 로운 54.2. 12-31부터 동일매장성장률을 25·26년 모두 온전히 영업한 달끼리만 비교(폐점·폐점 예정 매장 제외)하고 피자몰은 PT만 집계 — 이전 점수(전사 71.9 등)와 비교 불가"], "decisions": ["Q1 집계 제외 7개점 — 10~11월 오픈 4개점은 운영 2개월이 차는 달부터 자동 집계, 목표 없는 3개점은 이사회 승인 목표 확인 필요", "Q3 부실매장 정리 계획 확정(부실 34곳, 애슐리 11곳·로운 6곳 우선) — 4분기", "브랜드 가이드 재확정 — 피자몰(PT)은 투자 가능(85점 이상) · 애슐리·리미니는 조건부 가능(65점 이상) · 델리·로운은 보완 필요 · 기타는 재검토 · 자연별곡·프랑제리는 재원 부재로 상정 보류 — 4분기"]}
 </script>
 </body>
 </html>
