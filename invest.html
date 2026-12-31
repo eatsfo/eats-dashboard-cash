@@ -278,8 +278,9 @@
             <th class="grp gb" colspan="2">매출달성율(평균)</th>
             <th class="grp gb" colspan="2">영업이익달성율(평균)</th>
             <th class="grp gb" colspan="2">CAPEX집행율(평균)</th>
-            <th rowspan="2" class="gb">회수기간<br>달성</th><th rowspan="2">Q1 종합 <span class="mnote">(100점)</span></th></tr>
-        <tr><th class="gb">값</th><th>등급</th><th class="gb">값</th><th>등급</th><th class="gb">값</th><th>등급</th></tr>
+            <th class="grp gb" colspan="2">회수기간달성</th>
+            <th rowspan="2" class="gb">Q1 종합 <span class="mnote">(100점)</span></th></tr>
+        <tr><th class="gb">값</th><th>등급</th><th class="gb">값</th><th>등급</th><th class="gb">값</th><th>등급</th><th class="gb">값</th><th>등급</th></tr>
       </thead><tbody id="q1Sum"></tbody></table></div>
       <div class="insight"><span class="ttl">💡 결론</span><span id="q1Insight"></span></div>
     </div>
@@ -796,12 +797,12 @@ function renderQ1(){
     var b=D.brands[bk], q=b.q1, gs=q1Grade(b);
     var nm = bk==='전사' ? '전사 (법인)' : bk;
     h+='<tr'+(bk==='전사'?' class="gtot"':'')+'>'+
-      '<td>'+nm+'</td><td>'+(q.n||'–')+'</td>'+
+      '<td style="white-space:nowrap">'+nm+'</td><td>'+(q.n||'–')+'</td>'+
       '<td class="gb '+tintG(gs.parts.sales)+'">'+pc(q.sr)+'</td><td class="c">'+gBadge(gs.parts.sales)+'</td>'+
       '<td class="gb '+tintG(gs.parts.op)+'">'+pc(q.orr)+'</td><td class="c">'+gBadge(gs.parts.op)+'</td>'+
       '<td class="gb '+tintG(gs.parts.capex)+'">'+pc(q.cr)+'</td><td class="c">'+gBadge(gs.parts.capex)+'</td>'+
-      '<td class="gb">'+(q.payN? q.payOk+' / '+q.payN : '–')+'</td>'+
-      '<td class="c">'+gBadge(gs.g)+'<span class="mnote"> '+(gs.score===null?'':fx(to100(gs.score),0)+'점')+'</span></td></tr>';
+      '<td class="gb '+tintG(gs.parts.pay)+'" style="white-space:nowrap">'+(q.payN? q.payOk+' / '+q.payN+' <span class="mnote">('+fx(gs.payRate,0)+'%)</span>' : '–')+'</td><td class="c">'+gBadge(gs.parts.pay)+'</td>'+
+      '<td class="gb c">'+gBadge(gs.g)+'<span class="mnote"> '+(gs.score===null?'':fx(to100(gs.score),0)+'점')+'</span></td></tr>';
   });
   document.getElementById('q1Sum').innerHTML=h;
 
